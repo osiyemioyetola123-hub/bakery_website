@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hearth &amp; Grain — Artisan Bakery, Ibadan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════
+   TOKENS
+════════════════════════════════════ */
+:root {
+  --ink:       #1E110A;
+  --cream:     #FBF5E9;
+  --warm:      #F5EDD8;
+  --rose:      #E8B49A;
+  --blush:     #F2DDD2;
+  --sage:      #6B7D62;
+  --wheat:     #C4882F;
+  --gold:      #E5A93A;
+  --nav-h:     68px;
+
+  --f-display: 'Playfair Display', Georgia, serif;
+  --f-body:    'DM Sans', system-ui, sans-serif;
+
+  --ease-out:  cubic-bezier(.22,.68,0,1.2);
+  --ease-soft: cubic-bezier(.4,0,.2,1);
+}
+
+/* ════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-weight:300;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* focus ring */
+:focus-visible{outline:2px solid var(--wheat);outline-offset:3px;border-radius:2px}
+
+/* ════════════════════════════════════
+   SCROLLBAR
+════════════════════════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:3px}
+
+/* ════════════════════════════════════
+   UTILITY
+════════════════════════════════════ */
+.eyebrow{
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--sage);font-weight:500;font-family:var(--f-body);
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4rem;
+  background:rgba(251,245,233,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(30,17,10,.1);
+  transition:box-shadow .3s;
+}
+#nav.scrolled{box-shadow:0 2px 24px rgba(30,17,10,.08)}
+.nav-logo{
+  font-family:var(--f-display);font-size:1.18rem;font-weight:700;
+  letter-spacing:.02em;color:var(--ink);
+}
+.nav-logo span{color:var(--wheat)}
+.nav-links{
+  display:flex;align-items:center;gap:2.4rem;
+}
+.nav-links a{
+  font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);opacity:.62;transition:opacity .2s;
+}
+.nav-links a:hover{opacity:1}
+.nav-actions{display:flex;align-items:center;gap:1rem}
+
+/* Cart button */
+#cartBtn{
+  position:relative;display:flex;align-items:center;gap:.5rem;
+  background:var(--ink);color:var(--cream);border:none;
+  padding:.55rem 1.2rem;border-radius:100px;
+  font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .2s,transform .15s;
+}
+#cartBtn:hover{background:#3a1f12;transform:translateY(-1px)}
+#cartCount{
+  background:var(--gold);color:var(--ink);
+  width:18px;height:18px;border-radius:50%;
+  font-size:.65rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s var(--ease-out);
+}
+#cartCount.bump{transform:scale(1.5)}
+
+/* Hamburger */
+#menuToggle{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;padding:.4rem;
+}
+#menuToggle span{
+  display:block;width:22px;height:2px;
+  background:var(--ink);border-radius:2px;
+  transition:transform .3s,opacity .3s;
+}
+#menuToggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menuToggle.open span:nth-child(2){opacity:0}
+#menuToggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile nav drawer */
+#mobileNav{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+  background:var(--cream);border-bottom:1px solid rgba(30,17,10,.1);
+  padding:1.5rem 2rem;z-index:199;
+  transform:translateY(-10px);opacity:0;
+  transition:transform .3s var(--ease-soft),opacity .3s;
+  pointer-events:none;
+}
+#mobileNav.open{transform:translateY(0);opacity:1;pointer-events:all}
+#mobileNav a{
+  display:block;padding:.75rem 0;
+  font-size:1rem;font-weight:400;
+  border-bottom:1px solid rgba(30,17,10,.07);
+}
+
+/* ════════════════════════════════════
+   HERO
+════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:var(--nav-h);
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem 5rem 5rem;
+}
+.hero-kicker{
+  display:flex;align-items:center;gap:.7rem;margin-bottom:1.6rem;
+}
+.hero-kicker-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--sage);flex-shrink:0;
+}
+.hero-h1{
+  font-family:var(--f-display);
+  font-size:clamp(2.8rem,4.5vw,4.2rem);
+  line-height:1.08;font-weight:700;
+  margin-bottom:1.6rem;
+  opacity:0;transform:translateY(24px);
+  animation:fadeUp .9s .1s var(--ease-out) forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--wheat)}
+.hero-sub{
+  font-size:1rem;opacity:.68;
+  max-width:42ch;line-height:1.8;margin-bottom:2.6rem;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .9s .25s var(--ease-out) forwards;
+}
+.hero-actions{
+  display:flex;gap:.9rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s .4s var(--ease-out) forwards;
+}
+
+/* CTA buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.78rem 1.8rem;border-radius:100px;
+  font-size:.82rem;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  transition:transform .18s var(--ease-out),box-shadow .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(30,17,10,.14)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--ink);color:var(--cream)}
+.btn-primary:hover{background:#3a1f12}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(30,17,10,.3)}
+.btn-ghost:hover{background:var(--blush);border-color:transparent}
+
+/* Hero right — animated bread */
+.hero-right{
+  background:var(--blush);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-bread-wrap{
+  width:72%;max-width:420px;
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+.steam-path{
+  stroke-dasharray:60;stroke-dashoffset:60;
+  animation:steam 2.5s ease-in-out infinite;
+}
+.steam-path:nth-child(2){animation-delay:.4s}
+.steam-path:nth-child(3){animation-delay:.8s}
+@keyframes steam{
+  0%{stroke-dashoffset:60;opacity:0}
+  30%{opacity:.7}
+  100%{stroke-dashoffset:-60;opacity:0}
+}
+.hero-badge{
+  position:absolute;bottom:2.5rem;right:2.5rem;
+  width:110px;height:110px;
+  background:var(--wheat);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:spin 22s linear infinite;
+}
+.hero-badge svg text{fill:var(--cream);font-size:11px;font-weight:500;letter-spacing:.22em}
+.hero-badge-center{
+  position:absolute;
+  width:34px;height:34px;
+  background:var(--ink);border-radius:50%;
+  font-family:var(--f-display);font-size:1rem;
+  color:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* ════════════════════════════════════
+   TICKER STRIP
+════════════════════════════════════ */
+#ticker{
+  background:var(--ink);color:var(--cream);
+  padding:.7rem 0;overflow:hidden;
+  font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.ticker-inner{
+  display:flex;gap:4rem;
+  animation:ticker 22s linear infinite;
+  width:max-content;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{display:flex;align-items:center;gap:.6rem;white-space:nowrap;opacity:.75}
+.ticker-item::before{content:'✦';color:var(--gold);font-size:.6rem}
+
+/* ════════════════════════════════════
+   ABOUT
+════════════════════════════════════ */
+#about{
+  display:grid;grid-template-columns:1fr 1fr;
+}
+.about-dark{
+  background:var(--ink);color:var(--cream);
+  padding:6rem 5rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.about-dark h2{
+  font-family:var(--f-display);
+  font-size:clamp(2rem,3vw,2.8rem);
+  line-height:1.2;font-weight:600;
+  margin:1rem 0 1.5rem;
+}
+.about-dark h2 em{font-style:italic;color:var(--rose)}
+.about-dark p{opacity:.6;line-height:1.85;font-size:.95rem;max-width:38ch}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;margin-top:3rem;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.08);
+}
+.stat{
+  padding:1.6rem;background:var(--ink);
+}
+.stat-n{
+  font-family:var(--f-display);font-size:2.4rem;
+  font-weight:700;color:var(--cream);line-height:1;
+}
+.stat-n span{color:var(--rose);font-style:italic}
+.stat-label{
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--rose);opacity:.7;margin-top:.3rem;
+}
+.about-light{
+  background:var(--warm);padding:6rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-light h3{
+  font-family:var(--f-display);font-size:1.6rem;
+  font-weight:600;margin:1rem 0 1rem;line-height:1.25;
+}
+.about-light p{font-size:.95rem;opacity:.72;line-height:1.85;margin-bottom:.9rem}
+.about-light .btn{margin-top:1rem;align-self:flex-start}
+
+/* ════════════════════════════════════
+   MENU SECTION
+════════════════════════════════════ */
+#menu{padding:6rem 5rem;background:var(--cream)}
+.menu-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem;
+}
+.menu-head h2{
+  font-family:var(--f-display);
+  font-size:clamp(2rem,3.5vw,2.8rem);
+  line-height:1.15;font-weight:600;margin-top:.6rem;
+}
+/* Filter tabs */
+.filter-tabs{
+  display:flex;gap:.5rem;flex-wrap:wrap;
+}
+.tab{
+  padding:.45rem 1.1rem;border-radius:100px;
+  font-size:.76rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  border:1.5px solid rgba(30,17,10,.2);background:transparent;
+  color:var(--ink);opacity:.55;
+  transition:all .2s;
+}
+.tab:hover{opacity:1;border-color:var(--wheat)}
+.tab.active{
+  background:var(--ink);color:var(--cream);
+  border-color:var(--ink);opacity:1;
+}
+
+/* Menu grid */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:rgba(30,17,10,.07);
+  border:1px solid rgba(30,17,10,.07);
+}
+.menu-card{
+  background:var(--cream);
+  padding:2.4rem 2rem;
+  cursor:pointer;
+  transition:background .2s;
+  display:flex;flex-direction:column;
+}
+.menu-card:hover{background:var(--blush)}
+.card-tag{
+  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--sage);font-weight:500;margin-bottom:.6rem;
+}
+.card-name{
+  font-family:var(--f-display);font-size:1.25rem;
+  font-weight:600;margin-bottom:.5rem;line-height:1.25;
+}
+.card-desc{
+  font-size:.86rem;opacity:.6;line-height:1.7;
+  flex:1;margin-bottom:1.4rem;
+}
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.card-price{
+  font-family:var(--f-display);font-size:1.1rem;
+  color:var(--wheat);font-weight:600;
+}
+.add-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--ink);color:var(--cream);
+  border:none;font-size:1.1rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s var(--ease-out),background .2s;
+}
+.add-btn:hover{transform:scale(1.15);background:var(--wheat)}
+.add-btn:active{transform:scale(.95)}
+
+/* hidden cards */
+.menu-card[hidden]{display:none}
+
+/* ════════════════════════════════════
+   DAILY SPECIAL BANNER
+════════════════════════════════════ */
+#special{
+  background:var(--sage);color:var(--cream);
+  padding:5rem 5rem;
+  display:grid;grid-template-columns:auto 1fr;gap:5rem;
+  align-items:center;
+}
+.special-title{
+  font-family:var(--f-display);
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:700;line-height:1.1;
+  max-width:12ch;flex-shrink:0;
+}
+.special-title em{font-style:italic;color:var(--gold)}
+.special-items{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;
+}
+.special-item{
+  border-left:2px solid rgba(255,255,255,.3);
+  padding-left:1.2rem;
+}
+.special-item-name{
+  font-family:var(--f-display);font-size:1.05rem;
+  font-weight:600;margin-bottom:.35rem;
+}
+.special-item-note{font-size:.84rem;opacity:.6;line-height:1.55}
+.special-badge{
+  display:inline-block;margin-top:.5rem;
+  background:var(--gold);color:var(--ink);
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.2rem .55rem;border-radius:3px;
+}
+
+/* ════════════════════════════════════
+   ORDER / CONTACT FORM
+════════════════════════════════════ */
+#order{
+  padding:6rem 5rem;
+  background:var(--warm);
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+  align-items:start;
+}
+.order-info h2{
+  font-family:var(--f-display);
+  font-size:clamp(2rem,3vw,2.6rem);
+  line-height:1.2;font-weight:600;margin:1rem 0 1.2rem;
+}
+.order-info p{font-size:.95rem;opacity:.7;line-height:1.8;margin-bottom:1.5rem}
+.info-rows{display:flex;flex-direction:column;gap:1rem}
+.info-row{display:flex;gap:1rem;align-items:flex-start}
+.info-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--rose);opacity:.7;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+}
+.info-block-text strong{
+  display:block;font-size:.76rem;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:.2rem;
+}
+.info-block-text span{font-size:.9rem;opacity:.75;line-height:1.6}
+
+/* Form */
+.order-form{
+  background:var(--cream);border-radius:8px;
+  padding:2.5rem;
+  box-shadow:0 2px 32px rgba(30,17,10,.07);
+}
+.order-form h3{
+  font-family:var(--f-display);font-size:1.4rem;
+  font-weight:600;margin-bottom:1.8rem;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+.form-group label{
+  font-size:.76rem;font-weight:500;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--sage);
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  background:var(--warm);
+  border:1.5px solid rgba(30,17,10,.12);
+  border-radius:6px;
+  padding:.72rem 1rem;
+  font-family:var(--f-body);font-size:.9rem;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+  width:100%;
+  appearance:none;-webkit-appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  outline:none;
+  border-color:var(--wheat);
+  box-shadow:0 0 0 3px rgba(196,136,47,.12);
+}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-group select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231E110A' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:calc(100% - 1rem) center;
+  padding-right:2.5rem;
+}
+.form-submit{
+  width:100%;padding:.9rem;
+  background:var(--ink);color:var(--cream);
+  border:none;border-radius:6px;
+  font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;margin-top:.5rem;
+  transition:background .2s,transform .15s;
+}
+.form-submit:hover{background:#3a1f12;transform:translateY(-1px)}
+.form-submit:active{transform:translateY(0)}
+.form-msg{
+  display:none;margin-top:1rem;padding:1rem;
+  border-radius:6px;font-size:.9rem;text-align:center;
+}
+.form-msg.success{
+  display:block;background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;
+}
+.form-msg.error{
+  display:block;background:#fce4ec;color:#c62828;border:1px solid #ef9a9a;
+}
+
+/* ════════════════════════════════════
+   VISIT / MAP
+════════════════════════════════════ */
+#visit{
+  padding:6rem 5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+  background:var(--cream);
+}
+#visit h2{
+  font-family:var(--f-display);
+  font-size:clamp(2rem,3vw,2.6rem);
+  line-height:1.2;font-weight:600;
+  margin:1rem 0 2rem;
+}
+.hours-grid{
+  display:grid;grid-template-columns:auto 1fr;
+  gap:.5rem 1.5rem;font-size:.9rem;margin-bottom:2rem;
+}
+.hours-day{font-weight:500;opacity:.5;text-align:right}
+.hours-time{opacity:.75}
+.map-wrap{
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 4px 32px rgba(30,17,10,.1);
+  min-height:360px;position:relative;
+}
+/* Interactive SVG map */
+.map-svg-wrap{
+  width:100%;height:360px;
+  background:linear-gradient(160deg,#e8f4e8 0%,#d4e8d4 100%);
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.map-pin-pulse{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+}
+.pulse-ring{
+  position:absolute;top:50%;left:50%;
+  width:60px;height:60px;
+  border:2px solid var(--wheat);border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:pulse 2s ease-out infinite;
+}
+.pulse-ring:nth-child(2){animation-delay:.6s}
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(.3);opacity:.8}
+  100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}
+}
+.pin{
+  position:relative;z-index:2;
+  width:44px;height:44px;
+  background:var(--ink);border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(30,17,10,.3);
+}
+.pin-inner{
+  width:18px;height:18px;
+  background:var(--cream);border-radius:50%;
+  transform:rotate(45deg);
+}
+.map-label{
+  position:absolute;bottom:1.5rem;left:50%;
+  transform:translateX(-50%);
+  background:var(--cream);
+  padding:.5rem 1.2rem;border-radius:100px;
+  font-size:.8rem;font-weight:500;
+  box-shadow:0 2px 12px rgba(30,17,10,.12);
+  white-space:nowrap;
+}
+
+/* ════════════════════════════════════
+   CART SIDEBAR
+════════════════════════════════════ */
+#cartOverlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(30,17,10,.45);
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+  backdrop-filter:blur(4px);
+}
+#cartOverlay.open{opacity:1;pointer-events:all}
+#cartPanel{
+  position:fixed;top:0;right:0;bottom:0;z-index:301;
+  width:min(420px,100vw);
+  background:var(--cream);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);
+  transition:transform .4s var(--ease-soft);
+  box-shadow:-8px 0 40px rgba(30,17,10,.14);
+}
+#cartPanel.open{transform:translateX(0)}
+.cart-header{
+  padding:1.8rem 2rem;
+  border-bottom:1px solid rgba(30,17,10,.1);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-header h3{
+  font-family:var(--f-display);font-size:1.4rem;font-weight:600;
+}
+#closeCart{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--warm);border:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--ink);
+  transition:background .2s;
+}
+#closeCart:hover{background:var(--blush)}
+#cartItems{
+  flex:1;overflow-y:auto;padding:1.5rem 2rem;
+}
+.cart-empty{
+  text-align:center;padding:3rem 0;
+  font-size:.95rem;opacity:.45;
+}
+.cart-empty-icon{font-size:2.5rem;margin-bottom:.8rem}
+.cart-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1rem 0;border-bottom:1px solid rgba(30,17,10,.07);
+}
+.cart-item-info{flex:1}
+.cart-item-name{
+  font-family:var(--f-display);font-size:1rem;
+  font-weight:600;margin-bottom:.2rem;
+}
+.cart-item-price{font-size:.85rem;color:var(--wheat);font-weight:500}
+.cart-item-controls{
+  display:flex;align-items:center;gap:.5rem;flex-shrink:0;
+}
+.qty-btn{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--warm);border:none;
+  font-size:.9rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);transition:background .2s;
+}
+.qty-btn:hover{background:var(--blush)}
+.qty-num{
+  width:24px;text-align:center;font-size:.9rem;font-weight:500;
+}
+.remove-item{
+  background:none;border:none;
+  font-size:.75rem;opacity:.35;margin-top:.25rem;
+  cursor:pointer;text-decoration:underline;
+  transition:opacity .2s;display:block;
+}
+.remove-item:hover{opacity:.7}
+
+.cart-footer{
+  padding:1.5rem 2rem;
+  border-top:1px solid rgba(30,17,10,.1);
+  background:var(--warm);
+}
+.cart-total-row{
+  display:flex;justify-content:space-between;
+  align-items:baseline;margin-bottom:1.2rem;
+}
+.cart-total-label{font-size:.8rem;opacity:.5;letter-spacing:.1em;text-transform:uppercase}
+.cart-total-amount{
+  font-family:var(--f-display);font-size:1.5rem;font-weight:700;color:var(--wheat);
+}
+#checkoutBtn{
+  width:100%;padding:.9rem;
+  background:var(--ink);color:var(--cream);
+  border:none;border-radius:6px;
+  font-size:.85rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+#checkoutBtn:hover{background:#3a1f12;transform:translateY(-1px)}
+#checkoutBtn:active{transform:translateY(0)}
+
+/* ════════════════════════════════════
+   TOAST
+════════════════════════════════════ */
+#toast{
+  position:fixed;bottom:2rem;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--ink);color:var(--cream);
+  padding:.7rem 1.5rem;border-radius:100px;
+  font-size:.85rem;font-weight:500;
+  z-index:500;
+  box-shadow:0 4px 24px rgba(30,17,10,.25);
+  transition:transform .4s var(--ease-out),opacity .3s;
+  opacity:0;white-space:nowrap;
+  pointer-events:none;
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ════════════════════════════════════
+   FOOTER
+════════════════════════════════════ */
+footer{
+  background:var(--ink);color:var(--cream);
+  padding:4rem 5rem 2.5rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;padding-bottom:3rem;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.footer-brand p{font-size:.88rem;opacity:.5;margin-top:.8rem;max-width:28ch;line-height:1.7}
+.footer-logo{font-family:var(--f-display);font-size:1.3rem;font-weight:700}
+.footer-logo span{color:var(--rose)}
+.footer-col h4{
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rose);opacity:.7;margin-bottom:1rem;font-weight:500;
+}
+.footer-col a{
+  display:block;font-size:.88rem;opacity:.5;
+  margin-bottom:.6rem;transition:opacity .2s;
+}
+.footer-col a:hover{opacity:.9}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:2rem;flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{font-size:.78rem;opacity:.35}
+.footer-social{display:flex;gap:1rem}
+.social-link{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;opacity:.5;
+  transition:opacity .2s,border-color .2s;
+}
+.social-link:hover{opacity:1;border-color:rgba(255,255,255,.4)}
+
+/* ════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s var(--ease-soft),transform .7s var(--ease-soft);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media(max-width:1024px){
+  #nav{padding:0 2rem}
+  .hero-left{padding:4rem 2.5rem 4rem 3rem}
+  #about,#order,#visit{grid-template-columns:1fr}
+  .about-dark,.about-light{padding:4rem 3rem}
+  #special{grid-template-columns:1fr;gap:2.5rem;padding:4rem 3rem}
+  #menu,#order,#visit{padding:5rem 3rem}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:768px){
+  #nav .nav-links,#nav .nav-actions{display:none}
+  #menuToggle{display:flex}
+  #mobileNav{display:block}
+  #hero{grid-template-columns:1fr}
+  .hero-right{min-height:280px}
+  .hero-left{padding:3.5rem 1.5rem 2.5rem}
+  .hero-h1{font-size:2.4rem}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .special-items{grid-template-columns:1fr}
+  #menu,#order,#visit,#special,footer{padding:4rem 1.5rem}
+  .footer-top{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hours-grid{grid-template-columns:1fr}
+  .hours-day{text-align:left}
+}
+@media(max-width:500px){
+  .menu-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <a class="nav-logo" href="#" aria-label="Hearth and Grain home">Hearth <span>&</span> Grain</a>
+  <ul class="nav-links" role="list">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="cartBtn" aria-label="Open cart" onclick="toggleCart()">
+      🧺 Cart <span id="cartCount">0</span>
+    </button>
+  </div>
+  <button id="menuToggle" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile nav -->
+<div id="mobileNav" role="dialog" aria-label="Mobile menu">
+  <ul>
+    <li><a href="#menu" onclick="closeMobileNav()">Menu</a></li>
+    <li><a href="#about" onclick="closeMobileNav()">Our Story</a></li>
+    <li><a href="#order" onclick="closeMobileNav()">Order</a></li>
+    <li><a href="#visit" onclick="closeMobileNav()">Visit</a></li>
+    <li><a href="#" onclick="closeMobileNav();toggleCart()">🧺 Cart (<span class="mobile-cart-count">0</span>)</a></li>
+  </ul>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero" aria-label="Welcome">
+  <div class="hero-left">
+    <div class="hero-kicker">
+      <div class="hero-kicker-dot" aria-hidden="true"></div>
+      <p class="eyebrow">Open today · 6:30am – 5pm</p>
+    </div>
+    <h1 class="hero-h1">
+      Where flour,<br/>fire <em>&amp; time</em><br/>make something<br/>worth waking for
+    </h1>
+    <p class="hero-sub">Small-batch sourdoughs, laminated pastries, and seasonal loaves — crafted every morning in our open hearth kitchen since 1998.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#menu">See today's bakes</a>
+      <a class="btn btn-ghost" href="#order">Place an order</a>
+    </div>
+  </div>
+
+  <div class="hero-right" aria-hidden="true">
+    <!-- Animated bread SVG -->
+    <div class="hero-bread-wrap">
+      <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Steam -->
+        <path class="steam-path" d="M160 110 Q168 88 158 70 Q150 52 160 34" stroke="#E8B49A" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="steam-path" d="M210 105 Q218 83 208 65 Q200 47 210 29" stroke="#E8B49A" stroke-width="2.5" stroke-linecap="round"/>
+        <path class="steam-path" d="M260 110 Q268 88 258 70 Q250 52 260 34" stroke="#E8B49A" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Loaf shadow -->
+        <ellipse cx="210" cy="290" rx="130" ry="18" fill="rgba(30,17,10,.1)"/>
+        <!-- Loaf body -->
+        <path d="M72 235 Q85 140 210 125 Q335 140 348 235 Q330 290 210 295 Q90 290 72 235Z" fill="#C4882F" opacity=".22"/>
+        <path d="M80 232 Q93 148 210 133 Q327 148 340 232 Q322 284 210 289 Q98 284 80 232Z" fill="#C4882F" opacity=".55"/>
+        <path d="M88 228 Q100 156 210 143 Q320 156 332 228" fill="none" stroke="#1E110A" stroke-width="1.5" opacity=".18" stroke-linecap="round"/>
+        <!-- Crust top -->
+        <path d="M142 148 Q175 133 210 132 Q248 131 278 148" fill="#C4882F" opacity=".7" stroke="none"/>
+        <!-- Scoring lines -->
+        <path d="M148 164 Q210 148 272 164" fill="none" stroke="#1E110A" stroke-width="2.2" opacity=".35" stroke-linecap="round"/>
+        <path d="M138 188 Q210 170 282 188" fill="none" stroke="#1E110A" stroke-width="2" opacity=".28" stroke-linecap="round"/>
+        <path d="M142 212 Q210 196 278 212" fill="none" stroke="#1E110A" stroke-width="1.5" opacity=".2" stroke-linecap="round"/>
+        <!-- Flour dusting -->
+        <circle cx="120" cy="195" r="3" fill="white" opacity=".5"/>
+        <circle cx="305" cy="175" r="2.5" fill="white" opacity=".45"/>
+        <circle cx="270" cy="228" r="3.5" fill="white" opacity=".35"/>
+        <circle cx="148" cy="230" r="2" fill="white" opacity=".5"/>
+        <circle cx="340" cy="220" r="2.5" fill="white" opacity=".4"/>
+        <!-- Wheat stems -->
+        <line x1="48" y1="320" x2="48" y2="240" stroke="#6B7D62" stroke-width="1.8" opacity=".55"/>
+        <ellipse cx="48" cy="234" rx="6" ry="12" fill="#6B7D62" opacity=".5"/>
+        <ellipse cx="42" cy="250" rx="5" ry="9" fill="#6B7D62" opacity=".38" transform="rotate(-22 42 250)"/>
+        <ellipse cx="54" cy="250" rx="5" ry="9" fill="#6B7D62" opacity=".38" transform="rotate(22 54 250)"/>
+        <line x1="372" y1="320" x2="372" y2="240" stroke="#6B7D62" stroke-width="1.8" opacity=".55"/>
+        <ellipse cx="372" cy="234" rx="6" ry="12" fill="#6B7D62" opacity=".5"/>
+        <ellipse cx="366" cy="250" rx="5" ry="9" fill="#6B7D62" opacity=".38" transform="rotate(-22 366 250)"/>
+        <ellipse cx="378" cy="250" rx="5" ry="9" fill="#6B7D62" opacity=".38" transform="rotate(22 378 250)"/>
+      </svg>
+    </div>
+    <!-- Spinning badge -->
+    <div class="hero-badge" aria-hidden="true">
+      <svg viewBox="0 0 110 110" width="110" height="110">
+        <path id="circlePath" fill="none" d="M 55,55 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/>
+        <text>
+          <textPath href="#circlePath" startOffset="0%">FRESH DAILY · IBADAN · HEARTH &amp; GRAIN · </textPath>
+        </text>
+      </svg>
+      <div class="hero-badge-center">✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div id="ticker" aria-hidden="true">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" aria-label="Our story">
+  <div class="about">
+    <div class="about-dark reveal">
+      <div>
+        <p class="eyebrow" style="color:var(--rose);opacity:.7">Est. 1998</p>
+        <h2>Slow fermentation,<br/><em>no shortcuts</em></h2>
+        <p>Hearth &amp; Grain started as a single wood-fired oven in a converted garage on Awolowo Avenue. Our founder, Adaeze Okafor, spent years learning the patience real bread demands — 48-hour cold proofs, starters older than most smartphones, and the kind of crust that only comes from high heat and honest timing.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-n">26<span>yrs</span></div><div class="stat-label">Baking daily</div></div>
+        <div class="stat"><div class="stat-n">3<span>am</span></div><div class="stat-label">First loaf in</div></div>
+        <div class="stat"><div class="stat-n">7</div><div class="stat-label">Days a week</div></div>
+        <div class="stat"><div class="stat-n">100<span>%</span></div><div class="stat-label">Stone-milled wheat</div></div>
+      </div>
+    </div>
+    <div class="about-light reveal">
+      <p class="eyebrow">Why we bake</p>
+      <h3>Every loaf is a letter to<br/>someone's morning</h3>
+      <p>We use stone-milled Nigerian wheat and sea salt. We don't rush, we don't cut corners, and we haven't changed our sourdough recipe since the day it finally tasted right.</p>
+      <p>Our kitchen is open — you can watch the bakers shape, score, and load the deck ovens from the counter. Nothing here is hidden.</p>
+      <a class="btn btn-primary" href="#order">Order for collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MENU ══ -->
+<section id="menu" aria-label="Menu">
+  <div class="menu-head">
+    <div>
+      <p class="eyebrow">What we bake</p>
+      <h2>Today's offerings</h2>
+    </div>
+    <div class="filter-tabs" role="group" aria-label="Filter by category">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="sourdough">Sourdough</button>
+      <button class="tab" data-filter="pastry">Pastry</button>
+      <button class="tab" data-filter="loaves">Loaves</button>
+      <button class="tab" data-filter="seasonal">Seasonal</button>
+      <button class="tab" data-filter="drinks">Drinks</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid" role="list">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- ══ DAILY SPECIALS ══ -->
+<section id="special" aria-label="Daily specials">
+  <h2 class="special-title">Out of the oven <em>today</em></h2>
+  <div class="special-items">
+    <div class="special-item reveal">
+      <h3 class="special-item-name">Miso Walnut Scroll</h3>
+      <p class="special-item-note">White miso butter, toasted walnuts, brown sugar swirl.</p>
+      <span class="special-badge">18 made · limited</span>
+    </div>
+    <div class="special-item reveal">
+      <h3 class="special-item-name">Focaccia Barese</h3>
+      <p class="special-item-note">Full tray, cherry tomatoes, cold-press olive oil. By the slice.</p>
+      <span class="special-badge">Ready from 8am</span>
+    </div>
+    <div class="special-item reveal">
+      <h3 class="special-item-name">Spelt &amp; Fig Loaf</h3>
+      <p class="special-item-note">Whole spelt, dried mission figs, fennel seed. Pairs with aged cheese.</p>
+    </div>
+    <div class="special-item reveal">
+      <h3 class="special-item-name">Chocolate Babka</h3>
+      <p class="special-item-note">Dark chocolate, cinnamon, pull-apart twist.</p>
+      <span class="special-badge">Ready at 9am</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ORDER ══ -->
+<section id="order" aria-label="Place an order">
+  <div class="order-info reveal">
+    <p class="eyebrow">Custom &amp; Collection orders</p>
+    <h2>Order ahead,<br/>pick up fresh</h2>
+    <p>Pre-order any item 24 hours ahead for guaranteed collection. We also take wholesale orders and special occasion breads — wedding loaves, celebration cakes, and custom flavours.</p>
+    <div class="info-rows">
+      <div class="info-row">
+        <div class="info-icon" aria-hidden="true">📍</div>
+        <div class="info-block-text">
+          <strong>Address</strong>
+          <span>14 Awolowo Avenue, Bodija, Ibadan</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon" aria-hidden="true">📞</div>
+        <div class="info-block-text">
+          <strong>Phone / WhatsApp</strong>
+          <span>+234 805 000 1234</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon" aria-hidden="true">✉️</div>
+        <div class="info-block-text">
+          <strong>Email</strong>
+          <span>hello@hearthandgrain.ng</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-form reveal" role="form" aria-label="Order form">
+    <h3>Send an order request</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">First name</label>
+        <input type="text" id="fname" placeholder="Adaeze" autocomplete="given-name"/>
+      </div>
+      <div class="form-group">
+        <label for="lname">Last name</label>
+        <input type="text" id="lname" placeholder="Okafor" autocomplete="family-name"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="phone">Phone / WhatsApp</label>
+      <input type="tel" id="phone" placeholder="+234 800 000 0000" autocomplete="tel"/>
+    </div>
+    <div class="form-group">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="pickup">Collection date</label>
+        <input type="date" id="pickup"/>
+      </div>
+      <div class="form-group">
+        <label for="type">Order type</label>
+        <select id="type">
+          <option value="">Select…</option>
+          <option>Standard collection</option>
+          <option>Wholesale / bulk</option>
+          <option>Special occasion</option>
+          <option>Custom flavour</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="notes">Order details &amp; special requests</label>
+      <textarea id="notes" placeholder="What would you like? Any dietary requirements, occasions, or quantities…"></textarea>
+    </div>
+    <button class="form-submit" onclick="submitOrder(event)">Send order request →</button>
+    <div class="form-msg" id="formMsg"></div>
+  </div>
+</section>
+
+<!-- ══ VISIT ══ -->
+<section id="visit" aria-label="Find us">
+  <div class="reveal">
+    <p class="eyebrow">Come see us</p>
+    <h2>Find us in<br/>Bodija, Ibadan</h2>
+    <div class="hours-grid" aria-label="Opening hours">
+      <span class="hours-day">Mon – Fri</span><span class="hours-time">6:30am – 5:00pm</span>
+      <span class="hours-day">Saturday</span><span class="hours-time">6:30am – 3:00pm</span>
+      <span class="hours-day">Sunday</span><span class="hours-time">7:00am – 1:00pm</span>
+      <span class="hours-day">Public holidays</span><span class="hours-time">7:00am – 12:00pm</span>
+    </div>
+    <a class="btn btn-primary" href="https://maps.google.com/?q=Bodija,Ibadan,Nigeria" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+  <div class="map-wrap reveal">
+    <div class="map-svg-wrap" aria-label="Map of Bodija, Ibadan">
+      <!-- Simple SVG street grid illustration -->
+      <svg width="100%" height="100%" viewBox="0 0 400 360" style="position:absolute;inset:0">
+        <!-- Streets -->
+        <line x1="0" y1="180" x2="400" y2="180" stroke="#c5d9c4" stroke-width="16"/>
+        <line x1="0" y1="100" x2="400" y2="100" stroke="#c5d9c4" stroke-width="8"/>
+        <line x1="0" y1="260" x2="400" y2="260" stroke="#c5d9c4" stroke-width="8"/>
+        <line x1="200" y1="0" x2="200" y2="360" stroke="#c5d9c4" stroke-width="16"/>
+        <line x1="100" y1="0" x2="100" y2="360" stroke="#c5d9c4" stroke-width="8"/>
+        <line x1="300" y1="0" x2="300" y2="360" stroke="#c5d9c4" stroke-width="8"/>
+        <!-- Blocks -->
+        <rect x="108" y="108" width="84" height="64" rx="4" fill="#b8ccb7" opacity=".6"/>
+        <rect x="208" y="108" width="84" height="64" rx="4" fill="#b8ccb7" opacity=".6"/>
+        <rect x="108" y="188" width="84" height="64" rx="4" fill="#b8ccb7" opacity=".6"/>
+        <rect x="208" y="188" width="84" height="64" rx="4" fill="#b8ccb7" opacity=".55"/>
+        <rect x="12" y="108" width="80" height="64" rx="4" fill="#b8ccb7" opacity=".4"/>
+        <rect x="12" y="188" width="80" height="64" rx="4" fill="#b8ccb7" opacity=".4"/>
+        <rect x="308" y="108" width="80" height="64" rx="4" fill="#b8ccb7" opacity=".4"/>
+        <rect x="308" y="188" width="80" height="64" rx="4" fill="#b8ccb7" opacity=".4"/>
+        <!-- Park -->
+        <rect x="108" y="12" width="84" height="80" rx="4" fill="#8aaa86" opacity=".5"/>
+        <text x="150" y="56" text-anchor="middle" font-size="9" fill="#4a6645" opacity=".8">Park</text>
+        <!-- Street labels -->
+        <text x="200" y="174" text-anchor="middle" font-size="8.5" fill="#5a7a58" opacity=".8" font-weight="500">Awolowo Ave</text>
+        <text x="200" y="196" text-anchor="middle" font-size="8.5" fill="#5a7a58" opacity=".8" font-weight="500">→ Bodija</text>
+      </svg>
+      <!-- Pin -->
+      <div class="map-pin-pulse" style="top:50%;left:50%">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pin"><div class="pin-inner"></div></div>
+      </div>
+      <div class="map-label">14 Awolowo Avenue, Bodija</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Hearth <span>&amp;</span> Grain</div>
+      <p>Artisan bakers on Awolowo Avenue, Bodija, Ibadan. Baking since 1998.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Bakery</h4>
+      <a href="#menu">Today's menu</a>
+      <a href="#special">Daily specials</a>
+      <a href="#order">Order ahead</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <a href="#visit">Opening hours</a>
+      <a href="#visit">Directions</a>
+      <a href="#about">Our story</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+2348050001234">+234 805 000 1234</a>
+      <a href="mailto:hello@hearthandgrain.ng">hello@hearthandgrain.ng</a>
+      <a href="#">WhatsApp us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Hearth &amp; Grain Bakery, Ibadan. Made with flour and patience.</p>
+    <div class="footer-social" aria-label="Social media">
+      <a class="social-link" href="#" aria-label="Instagram">Ig</a>
+      <a class="social-link" href="#" aria-label="Twitter">Tw</a>
+      <a class="social-link" href="#" aria-label="Facebook">Fb</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ CART ══ -->
+<div id="cartOverlay" onclick="toggleCart()" aria-hidden="true"></div>
+<aside id="cartPanel" role="dialog" aria-label="Shopping cart" aria-modal="true">
+  <div class="cart-header">
+    <h3>Your basket</h3>
+    <button id="closeCart" onclick="toggleCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotal">₦0</span>
+    </div>
+    <button id="checkoutBtn" onclick="checkout()">Proceed to order →</button>
+  </div>
+</aside>
+
+<!-- ══ TOAST ══ -->
+<div id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════
+   DATA
+═══════════════════════════════ */
+const MENU = [
+  {id:1,cat:'sourdough',name:'Country Levain',desc:'Open crumb, blistered crust. A 72-hour cold-proofed loaf with nutty, mild tang.',price:4500},
+  {id:2,cat:'pastry',name:'Cardamom Kouign-amann',desc:'Shatteringly caramelised outside, pillowy within. Crushed green cardamom finish.',price:1800},
+  {id:3,cat:'seasonal',name:'Hibiscus & Honey Bun',desc:'Enriched dough rolled with dried zobo petals, local honey and ginger.',price:1400},
+  {id:4,cat:'loaves',name:'Seeded Rye',desc:'Dense, earthy, excellent with butter. Sunflower, flax and sesame crust.',price:3800},
+  {id:5,cat:'pastry',name:'Butter Croissant',desc:'81 layers, European-style butter, three days of lamination. Plain or filled.',price:1600},
+  {id:6,cat:'drinks',name:'Filter Coffee',desc:'Jos Plateau beans, light-roasted and brewed to order. Black or with cream.',price:900},
+  {id:7,cat:'sourdough',name:'Whole Wheat Miche',desc:'Stone-milled whole wheat, bold crust, moist open crumb. Best the day after.',price:4200},
+  {id:8,cat:'pastry',name:'Almond Twice-Baked',desc:'Day-old croissant, filled with frangipane, flaked almonds, baked again golden.',price:1900},
+  {id:9,cat:'loaves',name:'Einkorn & Honey',desc:'Ancient grain, raw honey, subtle sweetness. Thin crust, tight crumb.',price:3500},
+  {id:10,cat:'seasonal',name:'Zobo Cream Danish',desc:'Hibiscus-poached base, vanilla cream, flaky laminated pastry.',price:1700},
+  {id:11,cat:'drinks',name:'Flat White',desc:'Double ristretto, steamed oat or full-cream milk. Ask for latte art.',price:1200},
+  {id:12,cat:'loaves',name:'Spelt Focaccia',desc:'Dimpled, olive-oil-rich, sea salt. Rosemary and cherry tomatoes.',price:2800},
+];
+
+const TICKER_ITEMS = [
+  'Freshly baked from 6:30am',
+  'Stone-milled Nigerian wheat',
+  'Zero additives · honest ingredients',
+  '72-hour cold proofs',
+  'Open kitchen · watch us bake',
+  'Custom orders welcome',
+  'Wholesale available',
+];
+
+/* ═══════════════════════════════
+   CART STATE
+═══════════════════════════════ */
+let cart = [];
+
+/* ═══════════════════════════════
+   TICKER
+═══════════════════════════════ */
+function buildTicker(){
+  const el = document.getElementById('tickerInner');
+  const doubled = [...TICKER_ITEMS,...TICKER_ITEMS];
+  el.innerHTML = doubled.map(t=>`<span class="ticker-item">${t}</span>`).join('');
+}
+
+/* ═══════════════════════════════
+   MENU RENDER
+═══════════════════════════════ */
+function renderMenu(filter='all'){
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  const items = filter==='all' ? MENU : MENU.filter(m=>m.cat===filter);
+  items.forEach(item=>{
+    const card = document.createElement('div');
+    card.className='menu-card';
+    card.setAttribute('role','listitem');
+    card.innerHTML=`
+      <p class="card-tag">${item.cat}</p>
+      <h3 class="card-name">${item.name}</h3>
+      <p class="card-desc">${item.desc}</p>
+      <div class="card-footer">
+        <span class="card-price">₦${item.price.toLocaleString()}</span>
+        <button class="add-btn" aria-label="Add ${item.name} to basket" onclick="addToCart(${item.id})">+</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+/* Filter tabs */
+document.addEventListener('DOMContentLoaded',()=>{
+  buildTicker();
+  renderMenu();
+  setMinDate();
+  setupScrollReveal();
+  setupNavScroll();
+
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      renderMenu(tab.dataset.filter);
+    });
+  });
+});
+
+/* ═══════════════════════════════
+   CART
+═══════════════════════════════ */
+function addToCart(id){
+  const item = MENU.find(m=>m.id===id);
+  const existing = cart.find(c=>c.id===id);
+  if(existing){existing.qty++}
+  else{cart.push({...item,qty:1})}
+  updateCart();
+  showToast(`${item.name} added to basket`);
+  bumpCount();
+}
+
+function changeQty(id, delta){
+  const i = cart.findIndex(c=>c.id===id);
+  if(i<0) return;
+  cart[i].qty += delta;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  updateCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!==id);
+  updateCart();
+}
+
+function updateCart(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  const total = cart.reduce((s,c)=>s+(c.price*c.qty),0);
+
+  document.getElementById('cartCount').textContent = count;
+  document.querySelectorAll('.mobile-cart-count').forEach(el=>el.textContent=count);
+  document.getElementById('cartTotal').textContent = `₦${total.toLocaleString()}`;
+
+  const itemsEl = document.getElementById('cartItems');
+  if(cart.length===0){
+    itemsEl.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🧺</div>Your basket is empty.<br/>Add something from the menu.</div>`;
+    return;
+  }
+  itemsEl.innerHTML = cart.map(c=>`
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${c.name}</div>
+        <div class="cart-item-price">₦${(c.price*c.qty).toLocaleString()}</div>
+        <button class="remove-item" onclick="removeFromCart(${c.id})">Remove</button>
+      </div>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty(${c.id},-1)" aria-label="Decrease quantity">−</button>
+        <span class="qty-num">${c.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${c.id},1)" aria-label="Increase quantity">+</button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleCart(){
+  const overlay = document.getElementById('cartOverlay');
+  const panel = document.getElementById('cartPanel');
+  const isOpen = panel.classList.contains('open');
+  overlay.classList.toggle('open',!isOpen);
+  panel.classList.toggle('open',!isOpen);
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+  if(!isOpen) panel.querySelector('button').focus();
+}
+
+function bumpCount(){
+  const el=document.getElementById('cartCount');
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+  setTimeout(()=>el.classList.remove('bump'),400);
+}
+
+function checkout(){
+  if(cart.length===0){showToast('Add items to your basket first');return}
+  const total=cart.reduce((s,c)=>s+(c.price*c.qty),0);
+  showToast(`Order sent! Total: ₦${total.toLocaleString()}`);
+  cart=[];updateCart();
+  setTimeout(toggleCart,800);
+  document.getElementById('#order')?.scrollIntoView({behavior:'smooth'});
+}
+
+/* ═══════════════════════════════
+   MOBILE NAV
+═══════════════════════════════ */
+function toggleMobileNav(){
+  const btn=document.getElementById('menuToggle');
+  const nav=document.getElementById('mobileNav');
+  const open=btn.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open);
+  nav.classList.toggle('open',open);
+}
+function closeMobileNav(){
+  document.getElementById('menuToggle').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+/* ═══════════════════════════════
+   FORM
+═══════════════════════════════ */
+function setMinDate(){
+  const d=new Date();
+  d.setDate(d.getDate()+1);
+  const iso=d.toISOString().split('T')[0];
+  const el=document.getElementById('pickup');
+  if(el){el.min=iso;el.value=iso}
+}
+
+function submitOrder(e){
+  e.preventDefault();
+  const fname=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const type=document.getElementById('type').value;
+  const msg=document.getElementById('formMsg');
+
+  msg.className='form-msg';
+
+  if(!fname||!phone||!email||!type){
+    msg.textContent='Please fill in your name, phone, email and order type.';
+    msg.className='form-msg error';
+    return;
+  }
+  if(!/^[\w.-]+@[\w.-]+\.\w{2,}$/.test(email)){
+    msg.textContent='Please enter a valid email address.';
+    msg.className='form-msg error';
+    return;
+  }
+
+  const btn=document.querySelector('.form-submit');
+  btn.textContent='Sending…';btn.disabled=true;
+  setTimeout(()=>{
+    msg.textContent=`Thanks ${fname}! We'll confirm your order by WhatsApp or email within 2 hours.`;
+    msg.className='form-msg success';
+    btn.textContent='Send order request →';btn.disabled=false;
+    ['fname','lname','phone','email','notes'].forEach(id=>{
+      const el=document.getElementById(id);if(el)el.value='';
+    });
+    document.getElementById('type').value='';
+    setMinDate();
+    showToast('Order request received!');
+  },1200);
+}
+
+/* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+let toastTimer;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  clearTimeout(toastTimer);
+  el.textContent=msg;
+  el.classList.add('show');
+  toastTimer=setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+/* ═══════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════ */
+function setupScrollReveal(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+/* ═══════════════════════════════
+   NAV SCROLL STYLE
+═══════════════════════════════ */
+function setupNavScroll(){
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',window.scrollY>60);
+  },{passive:true});
+}
+
+/* ═══════════════════════════════
+   KEYBOARD TRAP FOR CART
+═══════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('cartPanel').classList.contains('open'))toggleCart();
+    if(document.getElementById('menuToggle').classList.contains('open'))closeMobileNav();
+  }
+});
+</script>
+</body>
+</html>
